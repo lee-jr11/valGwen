@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will you be my Valentine?</title>
+
+    <meta property="og:title" content="I have a question for you..." />
+    <meta property="og:description" content="Click to open 💌" />
+    <meta property="og:image" content="https://delta-two.vercel.app/happy.webp" /> 
+    <meta property="og:url" content="https://delta-two.vercel.app" />
+    <meta property="og:type" content="website" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;800&family=Sacramento&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            
+            /* SPIDER-VERSE BACKGROUND: Deep Blue -> Red -> Gold */
+            background: linear-gradient(135deg, #0b1026 0%, #4a0d0d 50%, #b36b00 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            
+            overflow-y: auto; 
+            padding-bottom: 50px; 
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* FLOATING WHITE PARTICLES (Web Dust) */
+        .hearts-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            overflow: hidden; z-index: -1; pointer-events: none;
+        }
+        .heart {
+            position: absolute; bottom: -10vh; 
+            color: rgba(255, 255, 255, 0.4); /* White dust */
+            animation: floatUp 10s linear infinite; font-size: 1.5rem;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* GLASS CARD */
+        .card {
+            /* 1. BLENDING THE BACKGROUND */
+            background: linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)), url('card-bg.jpg'); /* or .jpeg */
+            
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            
+            /* 2. SOFTENING THE EDGES */
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            
+            /* This is the key: A deep shadow to ground it, and a barely-visible border */
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); 
+            border: 1px solid rgba(255, 255, 255, 0.25); /* Much fainter border */
+            
+            text-align: center;
+            max-width: 90%;
+            width: 450px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* --- THE CSS SPIDER WEBS --- */
+        .web-corner {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border: 2px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            pointer-events: none; /* Let clicks pass through */
+        }
+        
+        /* Top Left Web */
+        .web-top-left {
+            top: -75px;
+            left: -75px;
+            box-shadow: inset 0 0 0 10px transparent, inset 0 0 0 12px rgba(0,0,0,0.1), 
+                        inset 0 0 0 24px transparent, inset 0 0 0 26px rgba(0,0,0,0.1),
+                        inset 0 0 0 38px transparent, inset 0 0 0 40px rgba(0,0,0,0.1);
+        }
+
+        /* Top Right Web */
+        .web-top-right {
+            top: -75px;
+            right: -75px;
+            box-shadow: inset 0 0 0 10px transparent, inset 0 0 0 12px rgba(0,0,0,0.1), 
+                        inset 0 0 0 24px transparent, inset 0 0 0 26px rgba(0,0,0,0.1),
+                        inset 0 0 0 38px transparent, inset 0 0 0 40px rgba(0,0,0,0.1);
+        }
+
+        /* --- THE SWINGING SPIDER --- */
+        .swinging-spider {
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            animation: swing 3s ease-in-out infinite alternate;
+            transform-origin: top center;
+            z-index: 5;
+        }
+
+        .thread {
+            width: 2px;
+            height: 60px;
+            background-color: rgba(0,0,0,0.7);
+            margin: 0 auto;
+        }
+
+        .spider-body {
+            font-size: 2rem;
+            line-height: 1;
+            position: relative;
+            top: -5px;
+        }
+
+        @keyframes swing {
+            0% { transform: rotate(5deg); }
+            100% { transform: rotate(-5deg); }
+        }
+
+        /* TEXT STYLES */
+        h1 { 
+            color: #b71c1c; 
+            font-size: 1.5rem; 
+            margin-bottom: 20px; 
+            line-height: 1.6; 
+            position: relative; 
+            z-index: 2; /* Sits above the webs */
+        }
+        
+        .name-highlight { 
+            font-family: 'Sacramento', cursive; 
+            font-size: 2.5rem; 
+            color: #d32f2f; 
+            display: block; 
+            margin-top: 15px; 
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        img { 
+            width: 100%; max-width: 250px; 
+            border-radius: 15px; 
+            margin-bottom: 20px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative; z-index: 2;
+        }
+
+        .btn-container { display: flex; justify-content: center; gap: 15px; margin-top: 20px; flex-wrap: wrap; position: relative; z-index: 2; }
+        
+        button { padding: 15px 32px; font-size: 1.1rem; font-weight: 800; border: none; border-radius: 50px; cursor: pointer; transition: all 0.2s ease; }
+        
+        #yesBtn { 
+            background-color: #d50000; 
+            color: white; 
+            box-shadow: 0 0 15px rgba(213, 0, 0, 0.4);
+            animation: pulse 2s infinite;
+        }
+        #yesBtn:hover { transform: scale(1.05); background-color: #ff1744; }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(213, 0, 0, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(213, 0, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(213, 0, 0, 0); }
+        }
+        #noBtn { background-color: #cfd8dc; color: #37474f; }
+
+        /* --- NEW: WHATSAPP BUTTON STYLE --- */
+        #whatsappBtn {
+            display: none; /* Hidden by default */
+            background-color: #25D366; 
+            color: white; 
+            margin-top: 20px; 
+            text-decoration: none; 
+            padding: 15px 32px; 
+            border-radius: 50px; 
+            font-weight: bold; 
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s ease;
+        }
+        #whatsappBtn:hover { transform: scale(1.05); box-shadow: 0 6px 15px rgba(37, 211, 102, 0.5); }
+
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="card">
+        <div class="web-corner web-top-left"></div>
+        <div class="web-corner web-top-right"></div>
+        
+        <div class="swinging-spider">
+            <div class="thread"></div>
+            <div class="spider-body">🕷️</div>
+        </div>
+
+        <img id="mainImage" src="happy.webp" alt="Cute Valentine Image">
+        
+        <h1 id="question">
+            roses are red, violets are blue,<br>
+            i'm caught in your charm, like a spider in a web or two.<br>
+            you're the spider queen, with a heart so sweet,<br>
+            caught me in your gaze, none can compete.<br>
+            <span class="name-highlight">will you be my valentine, Gwen?</span>
+        </h1>
+        
+        <div class="btn-container">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+            
+            <a id="whatsappBtn" href="#" target="_blank">Send Reply 💌</a>
+        </div>
+    </div>
+    
+    <audio id="loveSong" src="song.mp3"></audio>
+    
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mainImage = document.getElementById('mainImage');
+        const question = document.getElementById('question');
+        const whatsappBtn = document.getElementById('whatsappBtn');
+        const audio = document.getElementById('loveSong');
+
+        // --- UPDATE THIS WITH YOUR REAL NUMBER ---
+        // Example format: 233501234567
+        const myPhoneNumber = "233557360196"; 
+        
+        // Creates white floating particles (web dust)
+        function createHearts() {
+            const container = document.getElementById('heartsBg');
+            const symbols = ['🕸️', '✨', '🤍']; // Mix of webs, sparkles, and white hearts
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        // YOUR CUSTOM NO TEXTS (I KEPT THEM EXACTLY AS IS)
+        const noTexts = ["are you sure?", "really sure?", "oh think again!", "oh i beg!", "ei Gwen?", "ok last chance!", "give it another thought!", "calm down & pick yes?", "this could be a mistake!", "oh it's me o!", "don't be this cold!", "change of heart?", "wouldn't you reconsider?", "is that your final answer?", "you mean yes? ;(", "please? :( you're breaking my heart"];
+        let clickCount = 0;
+
+        noBtn.addEventListener('click', () => {
+            clickCount++;
+            yesBtn.style.fontSize = `${parseFloat(window.getComputedStyle(yesBtn).fontSize) + 10}px`;
+            noBtn.textContent = noTexts[Math.min(clickCount, noTexts.length - 1)];
+        });
+
+        yesBtn.addEventListener('click', () => {
+            mainImage.src = "happy.gif"; 
+            
+            // UPDATED: Added "Click below" text
+            question.innerHTML = "yayyy!!! <br><span class='name-highlight'>i love you!</span><br><br>click below to tell me!";
+            
+            // Hide Buttons & Spider
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+            document.querySelector('.swinging-spider').style.display = 'none'; 
+            
+            // SHOW WHATSAPP BUTTON & SET LINK
+            whatsappBtn.style.display = 'inline-block';
+            whatsappBtn.href = `https://wa.me/${myPhoneNumber}?text=I%20said%20YES!%20%E2%9D%A4%EF%B8%8F%20Happy%20Valentine's%20Day!`;
+
+            // PLAY MUSIC
+            audio.play();
+            
+            // Confetti
+            var duration = 3000;
+            var end = Date.now() + duration;
+            (function frame() {
+                confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#bb0000', '#ffffff'] });
+                confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#bb0000', '#ffffff'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        });
+    </script>
+</body>
+</html>
